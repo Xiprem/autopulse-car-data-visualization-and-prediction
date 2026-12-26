@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AutoPulse: Indian Car Market Analytics</title>
+<meta name="description" content="End-to-end analytics on Indian new and used cars: Python cleaning, SQL Server star schema, a seven-page Power BI dashboard and a used-car price model.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#0B6E6B}a:hover{color:#08504E}
+.pg{font-family:Inter,Arial,sans-serif;background:#F6F5F1;color:#15181E;line-height:1.55}
+.wrap{max-width:1160px;margin:0 auto;padding:0 32px}
+.hd{font-family:'Space Grotesk',Inter,sans-serif;margin:0}
+.kick{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#0B6E6B;margin:0 0 12px}
+.sec{padding:72px 0 0}
+.grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.card{background:#fff;border:1px solid #E3E1DA;border-radius:14px;padding:24px}
+.muted{color:#4A5260}
+.chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.chips li{border:1px solid #C9C6BC;border-radius:999px;padding:6px 14px;font-size:14px;font-weight:500;background:#fff}
+.btn{display:inline-block;padding:12px 20px;border-radius:10px;font-weight:600;font-size:15px;text-decoration:none}
+.row{display:grid;grid-template-columns:78px 1fr 64px;align-items:center;gap:10px;margin:10px 0;font-size:14px}
+.trk{background:#ECEAE3;border-radius:6px;height:18px}
+.bar{height:18px;border-radius:6px;background:#0B6E6B}
+.bar.u{background:#E0A25A}
+.bar.g{background:#8A93A3}
+.val{font-weight:600;text-align:right}
+.step{flex:1 1 200px;background:#fff;border:1px solid #E3E1DA;border-radius:14px;padding:20px}
+.num{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:28px;color:#0B6E6B}
+ul.pts{margin:0;padding-left:20px}ul.pts li{margin:8px 0}
+</style>
+</head>
+<body>
+<div class="pg">
+<header class="wrap" style="padding-top:28px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap">
+<strong class="hd" style="font-size:20px">AutoPulse</strong>
+<span class="muted" style="font-size:14px">Data analytics + machine learning project</span>
+</header>
+
+<section class="wrap" style="padding-top:72px">
+<p class="kick">Python · SQL Server · Power BI · scikit-learn</p>
+<h1 class="hd" style="font-size:56px;line-height:1.08;max-width:860px">What drives car prices in India, new and used?</h1>
+<p class="muted" style="font-size:20px;max-width:760px;margin:20px 0 28px">An end-to-end project on 1,267 new-car variants and 6,926 used-car listings: cleaned in Python, modelled in a SQL Server star schema, explored in a seven-page Power BI dashboard, and used to train a price-prediction model with about 11% median error.</p>
+<ul class="chips"><li>Python (pandas)</li><li>SQL Server</li><li>Power BI + DAX</li><li>scikit-learn</li></ul>
+<div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:28px">
+<a class="btn" href="https://github.com/Xiprem/autopulse-car-data-visualization-and-prediction" target="_blank" rel="noopener" style="background:#0B6E6B;color:#fff">GitHub repository</a>
+<a class="btn" href="https://github.com/Xiprem/autopulse-car-data-visualization-and-prediction/blob/main/docs/PROJECT_WRITEUP.md" target="_blank" rel="noopener" style="background:#fff;color:#15181E;border:1px solid #C9C6BC">Project write-up</a>
+<a class="btn" href="estimator.html" style="background:#fff;color:#15181E;border:1px solid #C9C6BC">Try the live estimator</a>
+</div>
+</section>
+
+<section class="wrap" style="padding-top:56px">
+<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))">
+<div class="card"><div class="hd" style="font-size:40px">1,267</div><div class="muted">new-car variants, 39 makes</div></div>
+<div class="card"><div class="hd" style="font-size:40px">6,926</div><div class="muted">used listings after removing 1,202 duplicates</div></div>
+<div class="card"><div class="hd" style="font-size:40px">7</div><div class="muted">Power BI pages, linked by shared make and segment tables</div></div>
+<div class="card"><div class="hd" style="font-size:40px">~11%</div><div class="muted">median price error of the prediction model</div></div>
+</div>
+</section>
+
+<section class="wrap sec">
+<p class="kick">01 · Pipeline</p>
+<h2 class="hd" style="font-size:34px;margin-bottom:24px">From messy CSVs to a dashboard</h2>
+<div style="display:flex;flex-wrap:wrap;gap:16px">
+<div class="step"><div class="num">1</div><strong>Collect</strong><p class="muted" style="margin:6px 0 0">Two public datasets: new-car specifications (about 2021) and used-car listings (to 2020).</p></div>
+<div class="step"><div class="num">2</div><strong>Clean in Python</strong><p class="muted" style="margin:6px 0 0">Unit conversion, duplicates removed, source errors set to NULL and logged in a notes column.</p></div>
+<div class="step"><div class="num">3</div><strong>Model in SQL Server</strong><p class="muted" style="margin:6px 0 0">Star schema; shared make and segment tables link new and used cars.</p></div>
+<div class="step"><div class="num">4</div><strong>Analyse with SQL</strong><p class="muted" style="margin:6px 0 0">Views for power-to-weight, price per PS, medians and window-function rankings.</p></div>
+<div class="step"><div class="num">5</div><strong>Visualise and predict</strong><p class="muted" style="margin:6px 0 0">Power BI dashboard and a gradient-boosting price model.</p></div>
+</div>
+</section>
+
+<section class="wrap sec">
+<p class="kick">02 · Findings</p>
+<h2 class="hd" style="font-size:34px;margin-bottom:24px">What the data says</h2>
+<div class="grid">
+<div class="card">
+<h3 class="hd" style="font-size:20px">Used prices fall steeply with age</h3>
+<p class="muted" style="font-size:14px;margin:4px 0 12px">Median listing price, ₹ lakh</p>
+<div class="row"><span>0–3 yrs</span><div class="trk"><div class="bar" style="width:100%"></div></div><span class="val">6.55</span></div>
+<div class="row"><span>4–6 yrs</span><div class="trk"><div class="bar" style="width:76%"></div></div><span class="val">5.0</span></div>
+<div class="row"><span>7–10 yrs</span><div class="trk"><div class="bar" style="width:46%"></div></div><span class="val">3.0</span></div>
+<div class="row"><span>11+ yrs</span><div class="trk"><div class="bar" style="width:21%"></div></div><span class="val">1.4</span></div>
+</div>
+<div class="card">
+<h3 class="hd" style="font-size:20px">New vs used, by segment</h3>
+<p class="muted" style="font-size:14px;margin:4px 0 12px">Median price, ₹ lakh (dark = new, light = used)</p>
+<div class="row" style="grid-template-columns:70px 1fr 84px"><span>Hatchback</span><div><div class="trk" style="height:12px;margin-bottom:3px"><div class="bar" style="width:42%;height:12px"></div></div><div class="trk" style="height:12px"><div class="bar u" style="width:20%;height:12px"></div></div></div><span class="val">6.2 / 3.0</span></div>
+<div class="row" style="grid-template-columns:70px 1fr 84px"><span>Sedan</span><div><div class="trk" style="height:12px;margin-bottom:3px"><div class="bar" style="width:76%;height:12px"></div></div><div class="trk" style="height:12px"><div class="bar u" style="width:31%;height:12px"></div></div></div><span class="val">11.1 / 4.5</span></div>
+<div class="row" style="grid-template-columns:70px 1fr 84px"><span>SUV</span><div><div class="trk" style="height:12px;margin-bottom:3px"><div class="bar" style="width:100%;height:12px"></div></div><div class="trk" style="height:12px"><div class="bar u" style="width:49%;height:12px"></div></div></div><span class="val">14.7 / 7.25</span></div>
+<div class="row" style="grid-template-columns:70px 1fr 84px"><span>MPV/MUV</span><div><div class="trk" style="height:12px;margin-bottom:3px"><div class="bar" style="width:77%;height:12px"></div></div><div class="trk" style="height:12px"><div class="bar u" style="width:37%;height:12px"></div></div></div><span class="val">11.3 / 5.5</span></div>
+</div>
+<div class="card">
+<h3 class="hd" style="font-size:20px">Also in the data</h3>
+<ul class="pts muted">
+<li>Hatchbacks are cheapest per unit of power: about ₹7,900 per PS, against about ₹11,300 for SUVs.</li>
+<li>About 65% of SUV variants are diesel; about 69% of hatchbacks are petrol.</li>
+<li>More power costs mileage: correlation of about −0.62 across 1,047 variants.</li>
+<li>Maruti Suzuki leads both markets: 12.9% of new variants and 31.3% of used listings.</li>
+</ul>
+</div>
+</div>
+</section>
+
+<section class="wrap sec">
+<p class="kick">03 · Machine learning</p>
+<h2 class="hd" style="font-size:34px;margin-bottom:24px">Predicting a used car’s price</h2>
+<div class="grid">
+<div class="card">
+<h3 class="hd" style="font-size:20px">Beats simple baselines by a wide margin</h3>
+<p class="muted" style="font-size:14px;margin:4px 0 12px">Median absolute % error on 1,385 unseen cars (lower is better)</p>
+<div class="row" style="grid-template-columns:150px 1fr 48px"><span>Overall median</span><div class="trk"><div class="bar g" style="width:96%"></div></div><span class="val">43%</span></div>
+<div class="row" style="grid-template-columns:150px 1fr 48px"><span>Segment + age band</span><div class="trk"><div class="bar g" style="width:60%"></div></div><span class="val">27%</span></div>
+<div class="row" style="grid-template-columns:150px 1fr 48px"><span>Ridge regression</span><div class="trk"><div class="bar" style="width:27%"></div></div><span class="val">12%</span></div>
+<div class="row" style="grid-template-columns:150px 1fr 48px"><span>Gradient boosting</span><div class="trk"><div class="bar" style="width:25%"></div></div><span class="val">11%</span></div>
+</div>
+<div class="card">
+<h3 class="hd" style="font-size:20px">How it works</h3>
+<ul class="pts muted">
+<li>Trains on log price, so errors are proportional to the car’s value.</li>
+<li>Inputs: age, kilometres, power, engine size, mileage, make, model, segment, fuel, transmission, seller and owner count.</li>
+<li>Biggest drivers: age, then the specific model, then power.</li>
+<li>Weakest on cars over 11 years old and above ₹12 lakh, where it tends to underpredict.</li>
+</ul>
+</div>
+</div>
+</section>
+
+<section class="wrap sec">
+<p class="kick">04 · Dashboard</p>
+<h2 class="hd" style="font-size:34px;margin-bottom:24px">The Power BI dashboard</h2>
+<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(320px,1fr))">
+<figure style="margin:0"><img src="images/manufacturers.png" alt="Manufacturers page with a treemap of variants by make, a manufacturer table and fuel mix by segment" loading="lazy" style="width:100%;height:auto;border-radius:12px;border:1px solid #E3E1DA"><figcaption class="muted" style="font-size:14px;margin-top:8px">Manufacturers: who dominates, and fuel mix by segment</figcaption></figure>
+<figure style="margin:0"><img src="images/used-overview.png" alt="Used Overview page with listing counts by segment, make and fuel type" loading="lazy" style="width:100%;height:auto;border-radius:12px;border:1px solid #E3E1DA"><figcaption class="muted" style="font-size:14px;margin-top:8px">Used Overview: listings by segment, make and fuel</figcaption></figure>
+<figure style="margin:0"><img src="images/new-vs-used.png" alt="New vs Used page comparing median new and used prices by segment" loading="lazy" style="width:100%;height:auto;border-radius:12px;border:1px solid #E3E1DA"><figcaption class="muted" style="font-size:14px;margin-top:8px">New vs Used: median price by segment</figcaption></figure>
+</div>
+</section>
+
+<section class="wrap sec">
+<p class="kick">05 · Limits</p>
+<h2 class="hd" style="font-size:34px;margin-bottom:24px">What I’d be careful about</h2>
+<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr))">
+<div class="card"><strong>Old data</strong><p class="muted" style="margin:6px 0 0">New-car data is from about 2021 and used-car data runs to 2020, so neither reflects today’s market.</p></div>
+<div class="card"><strong>Listing prices</strong><p class="muted" style="margin:6px 0 0">These are asking prices, not confirmed sales, and the new-vs-used comparison is a pattern, not a depreciation rate.</p></div>
+<div class="card"><strong>Optimistic test score</strong><p class="muted" style="margin:6px 0 0">A random split can put near-identical listings in both sets. Holding out whole models would be a fairer test.</p></div>
+<div class="card"><strong>Approximate segments</strong><p class="muted" style="margin:6px 0 0">The used-car file has no body type, so segments come from a model-name lookup table.</p></div>
+</div>
+</section>
+
+<footer class="wrap" style="padding:72px 32px 48px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px">
+<span class="muted">Built by Prem Prasad Dubay · AI &amp; Data Science</span>
+<span class="muted"><a href="https://github.com/Xiprem/autopulse-car-data-visualization-and-prediction" target="_blank" rel="noopener">GitHub</a> · <a href="mailto:dubayprem24@gmail.com">dubayprem24@gmail.com</a></span>
+</footer>
+</div>
+</body>
+</html>

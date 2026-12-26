@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AutoPulse · Used-car price estimator</title>
+<meta name="description" content="Interactive used-car price estimator for Indian cars. Choose a make, model, year and kilometres driven to see an estimated listing price, an error range and what changes the estimate. Part of the AutoPulse project.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+:root{--bg:#F6F5F1;--card:#fff;--line:#E3E1DA;--fg:#15181E;--mut:#4A5260;--acc:#0B6E6B;--accfg:#fff;--soft:#E4F1F0;--grid:#ECEAE3;--neg:#B4540A;--sh:0 1px 2px rgba(20,24,30,.06),0 8px 24px rgba(20,24,30,.05);
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F1317;--card:#171C22;--line:#2A313A;--fg:#EEF1F4;--mut:#A3ADB9;--acc:#4CC2BD;--accfg:#06201F;--soft:#16292A;--grid:#232A32;--neg:#F0A868;--sh:none}}
+:root[data-theme="dark"]{--bg:#0F1317;--card:#171C22;--line:#2A313A;--fg:#EEF1F4;--mut:#A3ADB9;--acc:#4CC2BD;--accfg:#06201F;--soft:#16292A;--grid:#232A32;--neg:#F0A868;--sh:none}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 Inter,Arial,sans-serif}
+.wrap{max-width:1120px;margin:0 auto;padding:24px 20px 56px}
+.hd{font-family:'Space Grotesk',Inter,sans-serif;margin:0}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding-bottom:20px;border-bottom:1px solid var(--line)}
+.pill{font-size:13px;font-weight:600;padding:5px 12px;border-radius:999px;background:var(--soft);color:var(--acc)}
+.kick{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--acc);margin:40px 0 10px}
+.mut{color:var(--mut)}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 0;padding:0;list-style:none}
+.stats li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 16px;font-size:14px}
+.stats b{font-family:'Space Grotesk',sans-serif;font-size:20px;display:block;line-height:1.2}
+.layout{display:grid;gap:20px;margin-top:28px;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));align-items:start}
+.col{display:grid;gap:20px;min-width:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;box-shadow:var(--sh);min-width:0}
+.ct{font-family:'Space Grotesk',sans-serif;font-size:17px;font-weight:700;margin:0 0 14px}
+.try{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px;align-items:center}
+.try button{font:inherit;font-size:13px;font-weight:500;padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--fg);cursor:pointer}
+.try button:hover{border-color:var(--acc);color:var(--acc)}
+.fields{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+label{display:block;font-size:13px;font-weight:600;margin-bottom:4px}
+select,input{width:100%;box-sizing:border-box;font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--fg);min-height:44px}
+select:focus-visible,input:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.sub{font-size:13px;font-weight:600;color:var(--mut);margin:22px 0 10px;text-transform:uppercase;letter-spacing:.06em}
+.big{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:54px;line-height:1.05;margin:4px 0 14px}
+.rb{position:relative;height:12px;border-radius:6px;background:var(--grid);margin:8px 0 6px}
+.rf{position:absolute;top:0;height:12px;border-radius:6px;background:var(--soft);border:1px solid var(--acc);box-sizing:border-box}
+.rd{position:absolute;top:-4px;width:20px;height:20px;margin-left:-10px;border-radius:50%;background:var(--acc);border:3px solid var(--card);box-sizing:border-box}
+.rl{display:flex;justify-content:space-between;font-size:13px;color:var(--mut)}
+.warn{color:var(--neg);font-size:14px;min-height:20px;margin-top:8px}
+.chart{overflow-x:auto}svg{width:100%;height:auto;min-width:420px;display:block}
+.dl{display:grid;gap:0;margin:0}
+.dl div{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line);font-size:15px}
+.dl div:first-child{border-top:0}.dl b{font-variant-numeric:tabular-nums;white-space:nowrap}
+details{margin-top:20px}summary{cursor:pointer;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:17px}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:12px 0}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}th{color:var(--mut);font-weight:600}
+footer{margin-top:28px;font-size:13px;color:var(--mut)}
+</style>
+</head>
+<body>
+<main class="wrap">
+<div class="bar"><strong class="hd" style="font-size:20px">AutoPulse</strong><span class="pill">Live demo · runs in your browser</span></div>
+<p class="kick" style="margin-top:36px">Machine learning · used cars in India</p>
+<h1 class="hd" style="font-size:42px;line-height:1.1;max-width:760px">What would this used car list for?</h1>
+<p class="mut" style="max-width:700px;font-size:18px;margin:14px 0 0">A regression model trained on about 6,900 CarDekho listings (up to 2020) estimates a listing price from a car’s age, usage, specs and make.</p>
+<ul class="stats"><li><b>6,921</b>training listings</li><li><b>≈12%</b>typical error</li><li><b>13</b>model inputs</li><li><b>0</b>servers needed</li></ul>
+<div class="layout">
+<section class="card" aria-label="Car details">
+<h2 class="ct">Describe the car</h2>
+<div class="try" id="try"><span class="mut" style="font-size:13px">Try:</span></div>
+<div class="fields">
+<div><label for="make">Make</label><select id="make"></select></div>
+<div><label for="model">Model</label><select id="model"></select></div>
+<div><label for="year">Model year</label><input id="year" type="number" min="1995" max="2020" value="2015"></div>
+<div><label for="km">Kilometres driven</label><input id="km" type="number" min="0" step="1000" value="60000"></div>
+<div><label for="fuel">Fuel</label><select id="fuel"></select></div>
+<div><label for="trans">Transmission</label><select id="trans"></select></div>
+<div><label for="seller">Seller</label><select id="seller"></select></div>
+<div><label for="owner">Owner</label><select id="owner"><option value="1">First</option><option value="2">Second</option><option value="3">Third</option><option value="4">Fourth or above</option></select></div>
+</div>
+<div class="sub">Typical for this model · edit if you know better</div>
+<div class="fields">
+<div><label for="seg">Segment</label><select id="seg"></select></div>
+<div><label for="cc">Engine (cc)</label><input id="cc" type="number" min="500" max="6000"></div>
+<div><label for="ps">Power (PS)</label><input id="ps" type="number" min="30" max="700"></div>
+<div><label for="mpg">Mileage (km/l)</label><input id="mpg" type="number" min="5" max="40" step="0.1"></div>
+<div><label for="seats">Seats</label><input id="seats" type="number" min="2" max="10"></div>
+</div>
+</section>
+<div class="col">
+<section class="card" aria-live="polite" aria-label="Estimate">
+<div class="mut" style="font-size:14px">Estimated listing price</div>
+<div class="big" id="price">–</div>
+<div class="rb"><div class="rf" id="rf"></div><div class="rd" id="rd"></div></div>
+<div class="rl"><span id="rlo"></span><span id="rhi"></span></div>
+<p class="mut" style="font-size:14px;margin:10px 0 0">In testing, about 80% of cars listed inside this range.</p>
+<div class="warn" id="warn"></div>
+</section>
+<section class="card" aria-label="What changes the estimate">
+<h2 class="ct">What changes the estimate</h2>
+<div class="dl" id="dl"></div>
+<p class="mut" style="font-size:13px;margin:10px 0 0">Model behaviour for this car, not advice on what to buy.</p>
+</section>
+</div>
+</div>
+<section class="card" style="margin-top:20px" aria-label="Price by model year">
+<h2 class="ct">Same car, different model years</h2>
+<div class="chart"><svg id="chart" viewBox="0 0 640 240" role="img" aria-label="Estimated price by model year"></svg></div>
+</section>
+<section class="card" style="margin-top:20px">
+<details>
+<summary style="margin:0">Model card: how it works and where it falls short</summary>
+<p class="mut">Ridge regression on log price, trained on 6,921 listings. Inputs: age, kilometres, power, engine size, mileage, seats, owner count, make, model, segment, fuel, transmission and seller type. The coefficients were exported from scikit-learn and run here in JavaScript, so no data leaves your device.</p>
+<table><tr><th>Method (1,385 unseen cars)</th><th>Typical error</th></tr>
+<tr><td>Overall median price</td><td>≈43%</td></tr><tr><td>Median by segment and age</td><td>≈27%</td></tr>
+<tr><td>Ridge regression (this page)</td><td>≈12%</td></tr><tr><td>Gradient boosting (needs a server)</td><td>≈11%</td></tr></table>
+<p class="mut" style="margin-bottom:0">Limits: prices are 2020 asking prices, not today’s market. The model ignores condition, trim, accident history and city. A random test split can be optimistic, so treat results as a rough guide, not a valuation.</p>
+</details>
+</section>
+<footer>Part of the AutoPulse analytics project · <a href="https://github.com/Xiprem/autopulse-car-data-visualization-and-prediction" target="_blank" rel="noopener" style="color:var(--acc)">GitHub repository</a> · <a href="./" style="color:var(--acc)">Project page</a></footer>
+</main>
+<script id="m" type="application/json">{"b":13.1795,"num":{"age_years":[6.584,4.077,-0.4057],"km_driven":[74038.564,58352.726,-0.0245],"engine_cc":[1425.173,487.084,0.0162],"power_ps":[88.747,31.623,0.181],"mileage_kmpl":[19.477,3.819,0.0279],"seats":[5.422,0.972,-0.0035],"owner_rank":[1.513,0.742,-0.0445]},"cat":{"make":{"Ambassador":-0.0229,"Ashok Leyland":-0.2047,"Audi":0.3814,"BMW":0.5127,"Chevrolet":-0.4109,"Daewoo":-0.3414,"Datsun":-0.2778,"Fiat":-0.3248,"Force":-0.1452,"Ford":-0.2358,"Honda":-0.16,"Hyundai":-0.2018,"Isuzu":0.0337,"Jaguar":0.5285,"Jeep":0.1109,"Kia":-0.1835,"Land Rover":0.5275,"Lexus":0.4394,"MG":0.045,"Mahindra":-0.1806,"Maruti Suzuki":-0.1994,"Mercedes-Benz":0.5753,"Mitsubishi":0.1281,"Nissan":-0.2004,"Opel":-0.1191,"Peugeot":-0.244,"Renault":-0.1135,"Skoda":-0.0471,"Tata":-0.4205,"Toyota":0.1111,"Volkswagen":0.062,"Volvo":0.5778},"model_group":{"Chevrolet Beat":-0.1499,"Chevrolet Enjoy":0.0998,"Chevrolet Spark":-0.1685,"Chevrolet Tavera":0.4202,"Datsun GO":-0.0079,"Datsun RediGO":-0.2699,"Ford EcoSport":-0.014,"Ford Fiesta":0.0403,"Ford Figo":0.036,"Ford Figo Aspire":0.0463,"Honda Amaze":-0.0588,"Honda Brio":0.0765,"Honda City":0.2259,"Honda Jazz":0.2559,"Honda WR-V":-0.0281,"Hyundai Accent":-0.2523,"Hyundai Creta":0.1725,"Hyundai EON":-0.0974,"Hyundai Elite i20":0.3038,"Hyundai Grand i10":0.1863,"Hyundai Santro":-0.0984,"Hyundai Verna":0.1343,"Hyundai Xcent":0.0225,"Hyundai i10":0.1039,"Hyundai i20":0.3653,"Jeep Compass":-0.0395,"Mahindra Bolero":0.0425,"Mahindra KUV 100":-0.4634,"Mahindra Scorpio":0.0711,"Mahindra TUV 300":-0.1339,"Mahindra Thar":-0.0239,"Mahindra Verito":-0.1679,"Mahindra XUV500":0.1085,"Mahindra Xylo":-0.2422,"Maruti Suzuki 800":-0.1843,"Maruti Suzuki Alto":-0.0597,"Maruti Suzuki Baleno":0.3216,"Maruti Suzuki Celerio":0.0693,"Maruti Suzuki Ciaz":0.2886,"Maruti Suzuki Eeco":-0.3019,"Maruti Suzuki Ertiga":0.2716,"Maruti Suzuki Omni":-0.4595,"Maruti Suzuki Ritz":0.0659,"Maruti Suzuki SX4":0.051,"Maruti Suzuki Swift":0.2876,"Maruti Suzuki Swift Dzire":0.2012,"Maruti Suzuki Vitara":-0.0096,"Maruti Suzuki Wagon R":0.0463,"Maruti Suzuki Zen":0.0187,"Maruti Suzuki Zen Estilo":-0.07,"Nissan Micra":0.0394,"Nissan Sunny":0.0255,"Nissan Terrano":-0.0014,"Other":0.0456,"Renault Duster":-0.1652,"Renault KWID":-0.2388,"Skoda Rapid":-0.0577,"Tata Indica":-0.1886,"Tata Indigo":-0.1289,"Tata Manza":-0.0656,"Tata Nano":-0.6941,"Tata New Safari":-0.1941,"Tata Nexon":0.0849,"Tata Sumo":0.0141,"Tata Tiago":0.1525,"Tata Tigor":0.1932,"Tata Zest":0.095,"Toyota Corolla Altis":0.1241,"Toyota Etios":-0.1008,"Toyota Etios Liva":-0.0663,"Toyota Fortuner":0.2897,"Toyota Innova":0.3154,"Volkswagen Ameo":-0.287,"Volkswagen Polo":-0.0138,"Volkswagen Vento":-0.2093},"segment":{"Hatchback":-0.2629,"MPV/MUV":0.0265,"Other":0.0855,"SUV":0.1899,"Sedan":-0.1078,"Unknown":0.0689},"fuel_type":{"CNG":-0.0393,"Diesel":0.0467,"LPG":0.07,"Petrol":-0.0774},"transmission":{"Automatic":0.0609,"Manual":-0.0609},"seller_type":{"Dealer":0.0153,"Individual":-0.0249,"Trustmark Dealer":0.0095}},"defaults":{"Ambassador":{"Other model":["Sedan","Diesel","Manual",1995,53,12.8,5]},"Ashok Leyland":{"Other model":["Unknown","Diesel","Manual",1461,76,20.1,8]},"Audi":{"Other model":["SUV","Diesel","Automatic",1968,182,16.1,5]},"BMW":{"Other model":["Sedan","Diesel","Automatic",1995,193,17.1,5]},"Chevrolet":{"Beat":["Hatchback","Diesel","Manual",936,58,25.4,5],"Enjoy":["MPV/MUV","Diesel","Manual",1248,75,18.2,7],"Spark":["Hatchback","Petrol","Manual",995,63,18.0,5],"Tavera":["MPV/MUV","Diesel","Manual",2499,73,13.6,10],"Other model":["Sedan","Diesel","Manual",1324,90,18.2,5]},"Daewoo":{"Other model":["Unknown","Petrol","Manual",796,54,18.5,5]},"Datsun":{"GO":["Hatchback","Petrol","Manual",1198,68,20.6,5],"RediGO":["Hatchback","Petrol","Manual",999,68,22.7,5],"Other model":["Hatchback","Petrol","Manual",1198,68,20.6,5]},"Fiat":{"Other model":["Hatchback","Diesel","Manual",1248,91,20.3,5]},"Force":{"Other model":["Unknown","Diesel","Manual",2398,111,17.0,7]},"Ford":{"EcoSport":["SUV","Diesel","Manual",1498,100,22.8,5],"Fiesta":["Sedan","Diesel","Manual",1399,69,17.8,5],"Figo":["Hatchback","Diesel","Manual",1399,69,20.0,5],"Figo Aspire":["Sedan","Diesel","Manual",1498,100,25.8,5],"Other model":["SUV","Diesel","Manual",1498,100,14.2,5]},"Honda":{"Amaze":["Sedan","Diesel","Manual",1498,100,25.8,5],"Brio":["Hatchback","Petrol","Manual",1198,88,19.4,5],"City":["Sedan","Petrol","Manual",1497,101,17.7,5],"Jazz":["Hatchback","Petrol","Manual",1199,90,18.7,5],"WR-V":["SUV","Diesel","Manual",1498,100,25.5,5],"Other model":["SUV","Petrol","Manual",1799,132,13.5,5]},"Hyundai":{"Accent":["Sedan","Petrol","Manual",1495,95,13.2,5],"Creta":["SUV","Diesel","Manual",1582,128,19.7,5],"EON":["Hatchback","Petrol","Manual",814,56,21.1,5],"Elite i20":["Hatchback","Petrol","Manual",1197,83,18.6,5],"Grand i10":["Hatchback","Petrol","Manual",1197,83,18.9,5],"Santro":["Hatchback","Petrol","Manual",1086,63,17.9,5],"Verna":["Sedan","Diesel","Manual",1582,128,22.3,5],"Xcent":["Sedan","Diesel","Manual",1186,75,24.4,5],"i10":["Hatchback","Petrol","Manual",1197,80,20.4,5],"i20":["Hatchback","Petrol","Manual",1197,84,18.6,5],"Other model":["Sedan","Petrol","Manual",1795,128,15.3,5]},"Isuzu":{"Other model":["Other","Diesel","Automatic",2749,157,12.4,6]},"Jaguar":{"Other model":["Sedan","Diesel","Automatic",2179,190,14.7,5]},"Jeep":{"Compass":["SUV","Diesel","Manual",1956,172,17.1,5],"Other model":["SUV","Diesel","Manual",1956,172,17.1,5]},"Kia":{"Other model":["SUV","Diesel","Automatic",1493,115,17.8,5]},"Land Rover":{"Other model":["SUV","Diesel","Automatic",2179,150,12.8,5]},"Lexus":{"Other model":["Sedan","Petrol","Automatic",2487,218,22.4,5]},"MG":{"Other model":["SUV","Petrol","Automatic",1451,143,14.0,5]},"Mahindra":{"Bolero":["SUV","Diesel","Manual",2523,64,16.0,7],"KUV 100":["SUV","Diesel","Manual",1198,81,21.7,6],"Scorpio":["SUV","Diesel","Manual",2179,122,12.7,7],"TUV 300":["SUV","Diesel","Manual",1493,101,18.5,7],"Thar":["SUV","Diesel","Manual",2498,106,16.6,6],"Verito":["Sedan","Diesel","Manual",1461,66,21.0,5],"XUV500":["SUV","Diesel","Manual",2179,142,15.1,7],"Xylo":["MPV/MUV","Diesel","Manual",2489,114,14.0,8],"Other model":["SUV","Diesel","Manual",1493,101,17.3,7]},"Maruti Suzuki":{"800":["Hatchback","Petrol","Manual",796,38,16.1,4],"Alto":["Hatchback","Petrol","Manual",796,48,20.9,5],"Baleno":["Hatchback","Petrol","Manual",1197,84,21.4,5],"Celerio":["Hatchback","Petrol","Manual",998,68,23.1,5],"Ciaz":["Sedan","Diesel","Manual",1248,90,28.1,5],"Eeco":["MPV/MUV","Petrol","Manual",1196,74,15.4,5],"Ertiga":["MPV/MUV","Diesel","Manual",1248,90,20.8,7],"Omni":["MPV/MUV","Petrol","Manual",796,35,16.8,8],"Ritz":["Hatchback","Diesel","Manual",1248,75,21.1,5],"SX4":["Sedan","Diesel","Manual",1248,90,21.5,5],"Swift":["Hatchback","Diesel","Manual",1248,76,22.0,5],"Swift Dzire":["Sedan","Diesel","Manual",1248,75,23.4,5],"Vitara":["SUV","Diesel","Manual",1248,90,24.3,5],"Wagon R":["Hatchback","Petrol","Manual",998,68,18.9,5],"Zen":["Hatchback","Petrol","Manual",993,61,17.3,5],"Zen Estilo":["Hatchback","Petrol","Manual",998,68,18.2,5],"Other model":["Hatchback","Petrol","Manual",1197,83,20.9,5]},"Mercedes-Benz":{"Other model":["Sedan","Diesel","Automatic",2143,182,14.8,5]},"Mitsubishi":{"Other model":["SUV","Diesel","Manual",2477,118,13.5,6]},"Nissan":{"Micra":["Hatchback","Petrol","Manual",1198,68,19.5,5],"Sunny":["Sedan","Diesel","Manual",1461,86,21.6,5],"Terrano":["SUV","Diesel","Manual",1461,85,20.2,5],"Other model":["SUV","Diesel","Manual",1461,85,19.6,5]},"Opel":{"Other model":["Unknown","Petrol","Manual",1598,78,13.1,5]},"Peugeot":{"Other model":["Unknown","Diesel","Manual",1248,83,19.4,5]},"Renault":{"Duster":["SUV","Diesel","Manual",1461,110,19.6,5],"KWID":["Hatchback","Petrol","Manual",799,54,25.2,5],"Other model":["MPV/MUV","Diesel","Manual",1461,85,21.0,5]},"Skoda":{"Rapid":["Sedan","Diesel","Manual",1548,105,20.8,5],"Other model":["Sedan","Diesel","Manual",1896,76,18.7,5]},"Tata":{"Indica":["Hatchback","Diesel","Manual",1396,71,17.9,5],"Indigo":["Sedan","Diesel","Manual",1396,70,19.1,5],"Manza":["Sedan","Diesel","Manual",1248,91,19.0,5],"Nano":["Hatchback","Petrol","Manual",624,38,25.4,4],"New Safari":["SUV","Diesel","Manual",2179,140,13.9,7],"Nexon":["SUV","Diesel","Manual",1348,110,19.2,5],"Sumo":["MPV/MUV","Diesel","Manual",2956,85,14.1,7],"Tiago":["Hatchback","Petrol","Manual",1199,85,23.8,5],"Tigor":["Sedan","Petrol","Manual",1199,85,20.3,5],"Zest":["Sedan","Diesel","Manual",1248,90,20.6,5],"Other model":["SUV","Diesel","Manual",2179,140,14.1,7]},"Toyota":{"Corolla Altis":["Sedan","Petrol","Manual",1794,134,14.5,5],"Etios":["Sedan","Diesel","Manual",1364,68,23.6,5],"Etios Liva":["Hatchback","Diesel","Manual",1364,68,23.6,5],"Fortuner":["SUV","Diesel","Manual",2982,173,12.6,7],"Innova":["MPV/MUV","Diesel","Manual",2494,103,12.9,7],"Other model":["Sedan","Petrol","Manual",1496,107,17.8,5]},"Volkswagen":{"Ameo":["Sedan","Diesel","Manual",1498,110,21.7,5],"Polo":["Hatchback","Diesel","Manual",1199,75,20.1,5],"Vento":["Sedan","Diesel","Manual",1598,105,20.5,5],"Other model":["Sedan","Diesel","Manual",1968,140,17.0,5]},"Volvo":{"Other model":["SUV","Diesel","Automatic",1969,193,18.0,5]}},"band":[0.775,1.272]}</script>
+<script>
+const M=JSON.parse(document.getElementById("m").textContent),$=id=>document.getElementById(id),REF=2020;
+function fill(id,opts,val){const s=$(id);s.innerHTML="";opts.forEach(o=>{const e=document.createElement("option");e.value=e.textContent=o;s.appendChild(e)});if(val)s.value=val}
+function num(id,k){const v=parseFloat($(id).value);return isNaN(v)?M.num[k][0]:v}
+function est(x){let s=M.b;for(const k in M.num){const a=M.num[k];s+=a[2]*((x[k]-a[0])/a[1])}for(const k in M.cat)s+=M.cat[k][x[k]]||0;return Math.exp(s)}
+function read(){const mk=$("make").value,md=$("model").value;
+return{age_years:REF-num("year","age_years"),km_driven:num("km","km_driven"),engine_cc:num("cc","engine_cc"),power_ps:num("ps","power_ps"),mileage_kmpl:num("mpg","mileage_kmpl"),seats:num("seats","seats"),owner_rank:+$("owner").value,make:mk,model_group:md==="Other model"?"Other":mk+" "+md,segment:$("seg").value,fuel_type:$("fuel").value,transmission:$("trans").value,seller_type:$("seller").value}}
+function inr(v){const l=v/1e5;return l>=100?"₹"+(l/100).toFixed(2)+" crore":"₹"+l.toFixed(l>=10?1:2)+" lakh"}
+function defaults(){const d=M.defaults[$("make").value][$("model").value];
+$("seg").value=d[0];$("fuel").value=d[1];$("trans").value=d[2];$("cc").value=d[3];$("ps").value=d[4];$("mpg").value=d[5];$("seats").value=d[6]}
+function models(){fill("model",Object.keys(M.defaults[$("make").value]));defaults()}
+function other(list,v){return list.find(o=>o!==v)}
+function rows(x,cur){const R=[],add=(t,o)=>{const d=est(Object.assign({},x,o))-cur;R.push([t,(d>=0?"+":"−")+"₹"+Math.abs(d/1e5).toFixed(2)+" lakh"])};
+add("One year older",{age_years:x.age_years+1});add("20,000 km more driven",{km_driven:x.km_driven+2e4});
+add(x.owner_rank===1?"Second owner instead of first":"First owner instead",{owner_rank:x.owner_rank===1?2:1});
+const t=other(Object.keys(M.cat.transmission),x.transmission);if(t)add(t+" instead of "+x.transmission.toLowerCase(),{transmission:t});
+const f=x.fuel_type==="Petrol"?"Diesel":"Petrol";add(f+" instead of "+x.fuel_type.toLowerCase(),{fuel_type:f});
+add(x.seller_type==="Dealer"?"Individual seller instead":"Dealer listing instead",{seller_type:x.seller_type==="Dealer"?"Individual":"Dealer"});
+return R}
+function draw(x,cur){const yr=num("year","age_years"),pts=[];for(let y=2000;y<=2020;y++)pts.push([y,est(Object.assign({},x,{age_years:REF-y}))/1e5]);
+const c=cur/1e5,top=Math.max(...pts.map(p=>p[1]),c)*1.12,X=y=>56+(y-2000)*27,Y=v=>205-v/top*185;
+let h="";[0,.5,1].forEach(f=>{const v=top*f;h+=`<line x1="56" x2="596" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--grid)"/><text x="48" y="${Y(v)+4}" text-anchor="end" font-size="12" fill="var(--mut)">${v.toFixed(0)}</text>`});
+[2000,2005,2010,2015,2020].forEach(y=>h+=`<text x="${X(y)}" y="228" text-anchor="middle" font-size="12" fill="var(--mut)">${y}</text>`);
+const line=pts.map(p=>X(p[0])+","+Y(p[1])).join(" ");
+h+=`<text x="56" y="12" font-size="12" fill="var(--mut)">₹ lakh</text><polygon points="${X(2000)},205 ${line} ${X(2020)},205" fill="var(--acc)" opacity=".12"/><polyline fill="none" stroke="var(--acc)" stroke-width="2.5" points="${line}"/>`;
+if(yr>=2000&&yr<=2020)h+=`<line x1="${X(yr)}" x2="${X(yr)}" y1="20" y2="205" stroke="var(--acc)" stroke-dasharray="4 4" opacity=".6"/><circle cx="${X(yr)}" cy="${Y(c)}" r="6" fill="var(--acc)" stroke="var(--card)" stroke-width="2"/><text x="${Math.max(X(yr)-12,80)}" y="${Math.max(Y(c)-14,28)}" text-anchor="end" font-size="13" font-weight="600" fill="var(--fg)">${c.toFixed(2)} lakh</text>`;
+$("chart").innerHTML=h}
+function update(){const x=read(),cur=est(x),b=M.band,lo=cur*b[0],hi=cur*b[1],mx=hi*1.08,yr=num("year","age_years"),km=num("km","km_driven");
+$("price").textContent=inr(cur);$("rlo").textContent=(lo/1e5).toFixed(2)+" lakh";$("rhi").textContent=(hi/1e5).toFixed(2)+" lakh";
+$("rf").style.left=(lo/mx*100)+"%";$("rf").style.width=((hi-lo)/mx*100)+"%";$("rd").style.left=(cur/mx*100)+"%";
+$("warn").textContent=(yr<1995||yr>2020)?"The data covers model years 1995 to 2020, so this estimate is unreliable.":km>300000?"Above 300,000 km there is very little data, so this estimate is unreliable.":"";
+$("dl").innerHTML=rows(x,cur).map(r=>`<div><span>${r[0]}</span><b>${r[1]}</b></div>`).join("");draw(x,cur)}
+function pick(mk,md,y,km){$("make").value=mk;models();$("model").value=md;defaults();$("year").value=y;$("km").value=km;update()}
+fill("make",Object.keys(M.defaults),"Hyundai");
+fill("fuel",Object.keys(M.cat.fuel_type));fill("trans",Object.keys(M.cat.transmission));fill("seller",Object.keys(M.cat.seller_type),"Individual");fill("seg",Object.keys(M.cat.segment));
+[["Maruti Swift · 2012","Maruti Suzuki","Swift",2012,90000],["Hyundai i20 · 2015","Hyundai","i20",2015,60000],["Hyundai Creta · 2019","Hyundai","Creta",2019,25000]].forEach(p=>{const b=document.createElement("button");b.type="button";b.textContent=p[0];b.onclick=()=>pick(p[1],p[2],p[3],p[4]);$("try").appendChild(b)});
+models();pick("Hyundai","i20",2015,60000);
+$("make").addEventListener("change",()=>{models();update()});
+$("model").addEventListener("change",()=>{defaults();update()});
+document.querySelectorAll("input,select").forEach(e=>{if(e.id!=="make"&&e.id!=="model")e.addEventListener("input",update)});
+</script>
+</body>
+</html>
